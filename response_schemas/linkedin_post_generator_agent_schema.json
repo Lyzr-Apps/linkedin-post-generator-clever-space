@@ -1,0 +1,74 @@
+{
+  "agent_name": "LinkedIn Post Generator Agent",
+  "agent_id": "698cb406d6e4d5c52a241304",
+  "agent_purpose": "Generates engaging LinkedIn post content with professional images based on user topic and tone preference",
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "LinkedInPostResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "post_text": {
+                "type": "string",
+                "description": "The full LinkedIn post content"
+              },
+              "hashtags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Array of 3-5 relevant hashtags"
+              },
+              "tone_used": {
+                "type": "string",
+                "description": "The tone applied to the post"
+              },
+              "word_count": {
+                "type": "number",
+                "description": "Number of words in the post"
+              },
+              "image_description": {
+                "type": "string",
+                "description": "Description of the generated image"
+              }
+            },
+            "required": [
+              "post_text",
+              "hashtags",
+              "tone_used",
+              "word_count",
+              "image_description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "sample_response": {
+    "result": {
+      "post_text": "The future of work is not about replacing humans with AI.\n\nIt's about empowering humans with AI.\n\nI've been working with teams implementing AI tools for the past year, and here's what I've learned:\n\n1. AI enhances creativity, it doesn't replace it\nThe best outcomes happen when human intuition meets machine efficiency. AI handles the repetitive tasks, freeing us to focus on strategy and innovation.\n\n2. Upskilling is non-negotiable\nTeams that invest in AI literacy see 3x faster adoption rates. It's not about becoming a data scientist—it's about understanding how to work alongside intelligent systems.\n\n3. Human connection matters more than ever\nAs automation increases, the value of empathy, emotional intelligence, and relationship-building skyrockets. These are the skills that set us apart.\n\n4. Start small, think big\nYou don't need to transform everything overnight. Identify one workflow, test AI integration, measure results, and scale from there.\n\nThe organizations thriving today aren't the ones with the most advanced tech—they're the ones that know how to blend human potential with technological capability.\n\nWhat's your experience with AI in the workplace? I'd love to hear your perspective.\n\n#FutureOfWork #ArtificialIntelligence #Leadership #Innovation #DigitalTransformation",
+      "hashtags": [
+        "#FutureOfWork",
+        "#ArtificialIntelligence",
+        "#Leadership",
+        "#Innovation",
+        "#DigitalTransformation"
+      ],
+      "tone_used": "Thought Leadership",
+      "word_count": 187,
+      "image_description": "Professional illustration showing a human and AI working together collaboratively, with digital elements and modern workspace aesthetics in LinkedIn blue and white color scheme"
+    }
+  },
+  "test_scenario": "Generate a LinkedIn post about 'The Future of Work and AI' with Thought Leadership tone",
+  "note": "This agent generates both text content (post + hashtags) and a professional image. Image generation may take additional processing time."
+}

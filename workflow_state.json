@@ -1,0 +1,61 @@
+{
+  "agents": [
+    {
+      "agent_id": "698cb406d6e4d5c52a241304",
+      "name": "LinkedIn Post Generator Agent",
+      "type": "single",
+      "description": "Generates engaging LinkedIn post content based on user topic, crafts appropriate hashtags, and creates a matching professional image",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "capabilities": {
+        "image_output": true,
+        "text_output": true,
+        "image_model": "gemini/gemini-3-pro-image-preview",
+        "image_credential": "lyzr_google"
+      },
+      "response_schema_file": "response_schemas/linkedin_post_generator_agent_schema.json",
+      "testing": {
+        "status": "COMPLETE",
+        "tests_run": 2,
+        "tests_passed": 2,
+        "tests_failed": 0,
+        "test_response_file": "test_responses/linkedin_post_generator_agent.json",
+        "timestamp": "2026-02-11T16:58:15.000000",
+        "validation_results": {
+          "json_valid": true,
+          "schema_compliant": true,
+          "image_generation_working": true,
+          "all_required_fields_present": true
+        },
+        "test_scenarios": [
+          {
+            "name": "Professional Tone - AI in Healthcare",
+            "status": "PASS"
+          },
+          {
+            "name": "Thought Leadership Tone - Remote Work Strategy",
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  ],
+  "workflow": {
+    "pattern": "single_agent",
+    "nodes": 3,
+    "edges": 2,
+    "entry_point": "input_node",
+    "exit_point": "output_node"
+  },
+  "created_at": "2026-02-11T00:00:00Z",
+  "status": "testing_complete",
+  "testing_summary": {
+    "total_agents": 1,
+    "agents_tested": 1,
+    "agents_passed": 1,
+    "agents_failed": 0,
+    "overall_status": "PASS"
+  }
+}

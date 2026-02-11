@@ -1,0 +1,32 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Topic Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "linkedin_agent",
+      "type": "Agent",
+      "label": "LinkedIn Post Generator Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Post & Image Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "linkedin_agent"
+    },
+    {
+      "source": "linkedin_agent",
+      "target": "output_node"
+    }
+  ]
+}
